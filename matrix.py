@@ -66,7 +66,7 @@ def matmul(s1, s2):
 
 def invert(matrix):
 	rows = len(matrix)
-	cols = len(matrix)
+	cols = len(matrix[0])
 
 	assert rows == 2 and cols == 2
 
@@ -88,8 +88,10 @@ def loadtxt(file):
 	matrix = []
 	with open(file) as f:
 		for line in f:
-			# Find the words in a row and converts them to floats
-			new_row = [float(line.split()[0]), float(line.split()[1])]
+			cols = line.split()
+			new_row = []
+			for col in cols:
+				new_row.append(float(col))
 			matrix.append(new_row)
 		
 	assert verify_matrix(matrix)
